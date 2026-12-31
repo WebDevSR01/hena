@@ -1,0 +1,37 @@
+.head { border-bottom: 1px solid var(--line-hairline); padding-bottom: var(--space-3); margin-bottom: var(--space-5); }
+.layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-7); align-items: start; }
+/* Clears the sticky masthead. */
+.summary { position: sticky; top: calc(var(--masthead-h) + var(--space-4)); }
+
+.step { margin-bottom: var(--space-6); }
+.stepHead { border-bottom: 1px solid var(--line-soft); padding-bottom: var(--space-2); margin-bottom: var(--space-4); }
+.stepTitle { margin: 0; font-size: var(--text-md); }
+
+.choices { display: grid; gap: var(--space-3); }
+.choice { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border: 1px solid var(--line-control); background: var(--surface-raised); cursor: pointer; }
+.choiceOn { border-color: var(--action-bg); box-shadow: inset 0 0 0 1px var(--action-bg); }
+.choiceBody { flex: 1; }
+.choiceTitle { display: block; font-weight: var(--weight-bold); }
+.choiceNote { display: block; font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--space-1); }
+.choicePrice { font-weight: var(--weight-bold); white-space: nowrap; }
+
+/* Field carries no outer margin, so this gap is the whole spacing. */
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+.wide { grid-column: 1 / -1; }
+
+.lines { margin-bottom: var(--space-4); }
+.lineRow { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); padding: var(--space-1) 0; }
+.lineName { color: var(--text-muted); }
+
+.totals { margin: var(--space-4) 0; }
+.totals > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); border-top: 1px solid var(--line-soft); padding: var(--space-2) 0; }
+.totals dt { color: var(--text-muted); font-size: var(--text-sm); }
+.totals dd { margin: 0; font-weight: var(--weight-bold); text-align: end; }
+.grand { border-top: 2px solid var(--line-hairline) !important; }
+.grand dt, .grand dd { font-size: var(--text-md); color: var(--text-primary) !important; font-weight: var(--weight-bold); }
+
+.sellerNet { font-size: var(--text-sm); color: var(--text-muted); margin: var(--space-3) 0 0; }
+.hold { font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--space-4); }
+.pay { margin-top: var(--space-5); }
+.testNote { font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--space-3); }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .summary { position: static; } .fields { grid-template-columns: 1fr; } }

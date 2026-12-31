@@ -1,0 +1,44 @@
+.stepper {
+  display: inline-grid;
+  grid-template-columns: auto minmax(2.25rem, auto) auto;
+  align-items: stretch;
+  border: 1px solid var(--line-control);
+  background: var(--surface-raised);
+}
+
+.step {
+  /* 2.25rem keeps the press target close to the 44px guidance without making
+     a cart row tall; the row's own padding carries the rest. */
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-md);
+  line-height: 1;
+  cursor: pointer;
+}
+.step:hover:not(:disabled) {
+  background: var(--surface-tint);
+}
+.step:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.step:disabled {
+  color: var(--text-muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.value {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--space-2);
+  border-inline: 1px solid var(--line-soft);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}

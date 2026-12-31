@@ -1,0 +1,65 @@
+.layout { display: grid; grid-template-columns: 17rem 1fr; gap: var(--space-6); align-items: start; }
+/*
+ * The filter column stretches the full height of the row.
+ *
+ * `align-items: start` above makes every column hug its content, which for
+ * the sidebar meant it ended up exactly as tall as the panel inside it. A
+ * sticky element can only travel within its own parent, so with no spare
+ * height there it had no room to move and simply scrolled away. Stretching
+ * the column gives it that room. Nothing moves visually: the column has no
+ * ground of its own.
+ */
+.layout > aside { align-self: stretch; }
+.head { border-bottom: 1px solid var(--line-hairline); padding-bottom: var(--space-3); margin-bottom: var(--space-5); }
+.count { color: var(--text-muted); font-size: var(--text-sm); margin: 0; }
+/* Doubled for the same reason as .productGrid above: Card declares
+   padding too. */
+.empty.empty { padding: var(--space-7) var(--space-5); text-align: center; }
+.pager { display: flex; gap: var(--space-3); align-items: center; justify-content: center; margin-top: var(--space-7); }
+.pagerNow { font-size: var(--text-sm); color: var(--text-muted); }
+/*
+ * The filter column folds away at 960, not 860.
+ *
+ * Between those two the sidebar still sat beside the grid but left it under
+ * 536px - too narrow for two cards - so the goods came out one to a row at
+ * nearly 500px wide, which looked broken rather than roomy. Below 960 the
+ * filters go above the results and the grid gets the whole width back.
+ */
+@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+/*
+ * A product grid, sized to be looked at.
+ *
+ * Square pictures and a row gap wider than the column gap: that extra
+ * breathing space between rows is what stops a grid reading as a solid
+ * block of boxes, and it is how a shop lays its goods out.
+ *
+ * This page scrolls as a whole, like any other listing page on the web.
+ * There was a version that froze the window and scrolled the results in
+ * their own pane - it held the filters still, but it also squeezed the
+ * goods into one window-height box with a row and a half showing, which is
+ * not what a shopper expects. The filters keep their place by sticking to
+ * the top instead; see Filters.module.css.
+ *
+ * The card floor is 15rem, set where the Grid is used. Raising it was
+ * measured and dropped: 17rem bought nothing at 1920 - still three across,
+ * the same 323px card - and cost a whole column at 1280, which fell to two
+ * cards over 400px wide. 16rem matched 15 at every width but one, and at
+ * 600 it gave a single 522px card where 15rem gives two. The picture got
+ * bigger by going square, not by starving the grid of columns.
+ */
+/*
+ * Doubled class name on purpose - it is not a typo.
+ *
+ * This class is merged onto the SAME element as a @hena/ui class that
+ * declares the same property, and `.a` and `.b` have identical specificity,
+ * so which one wins is decided by the order the two stylesheets happen to
+ * land in the bundle. That order is not guaranteed across routes: the rule
+ * can win on a fresh load of this page and lose after a client-side
+ * navigation into it, which shows up as a box that is the wrong size until
+ * you refresh. Repeating the class doubles its specificity and settles it.
+ */
+.productGrid.productGrid {
+  column-gap: var(--space-5);
+  row-gap: var(--space-7);
+}

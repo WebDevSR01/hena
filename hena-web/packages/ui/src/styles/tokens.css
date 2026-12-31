@@ -1,0 +1,193 @@
+/**
+ * HENA design tokens.
+ *
+ * Primitives come from the client's approved material:
+ *   Stage G Brand Standards Manual v1.2 ... Cipher Blue, Midnight Ink, Paper,
+ *   Lato for UI and body, EB Garamond for editorial display.
+ *   The Dendera concept and the legacy production stylesheets supplied the
+ *   working palette (sand, teal, clay) and the editorial rhythm.
+ *
+ * Only semantic tokens should be used in components. Primitives exist so the
+ * semantic layer can be re-pointed without touching a component.
+ */
+
+:root {
+  /* ---- primitives: ink -------------------------------------------------- */
+  --hena-ink-900: #162432; /* Midnight Ink ... body text, hero grounds      */
+  --hena-ink-700: #1b2d3a;
+  --hena-ink-500: #263f4d; /* Cipher Blue ... secondary brand tone          */
+  --hena-ink-300: #526064; /* muted text, as the live site            */
+  --hena-ink-100: #a8a095;
+
+  /* ---- primitives: paper and sand --------------------------------------- */
+  --hena-paper: #faf7f1; /* Paper ... page ground, as the live site         */
+  --hena-paper-raised: #fffaf3; /* cards, forms                             */
+  --hena-paper-sunken: #e5dacd;
+  --hena-sand-100: #f8f2e7; /* tinted panels                          */
+  --hena-sand-300: #e5dacd; /* soft rules; muted text on ink          */
+  --hena-sand-500: #c9c1b5; /* rules, hairlines, editorial accent           */
+  /* Dark enough to carry a control's edge at 3:1, which the hairlines above
+     are not. See --line-control below. */
+  --hena-sand-600: #8c7f6e;
+  --hena-sand-700: #735f4f;
+
+  /* ---- primitives: accents ---------------------------------------------- */
+  --hena-teal-600: #486961; /* actions, as the live site                    */
+  --hena-teal-800: #37524c; /* hover                                  */
+  --hena-clay-500: #bf6c45; /* focus, emphasis                              */
+  --hena-clay-700: #a85736;
+  --hena-gold-500: #b18a4c; /* as the live site                       */
+  --hena-rule: #a3a9aa;
+
+  /* ---- semantic: surface ------------------------------------------------ */
+  --surface-page: var(--hena-paper);
+  --surface-raised: var(--hena-paper-raised);
+  --surface-sunken: var(--hena-paper-sunken);
+  --surface-inverse: var(--hena-ink-900);
+  --surface-tint: var(--hena-sand-100);
+
+  /* ---- semantic: text --------------------------------------------------- */
+  --text-primary: var(--hena-ink-900);
+  --text-secondary: var(--hena-ink-500);
+  --text-muted: var(--hena-ink-300);
+  --text-inverse: var(--hena-paper);
+  --text-link: var(--hena-teal-600);
+
+  /* ---- semantic: line --------------------------------------------------- */
+  --line-hairline: var(--hena-sand-500);
+  --line-soft: var(--hena-sand-300);
+  /*
+   * The edge of something you can type in or press.
+   *
+   * Separate from --line-soft because the two have different jobs. A rule
+   * between rows is decoration and may be as faint as the design likes; the
+   * boundary of a control is information - it is what tells you where the
+   * field is - and WCAG 1.4.11 asks for 3:1 against its surroundings. The
+   * soft rule manages 1.3:1, so controls would have been edges you could
+   * barely find.
+   */
+  --line-control: var(--hena-sand-600);
+  --line-strong: var(--hena-ink-500);
+
+  /* ---- semantic: action ------------------------------------------------- */
+  --action-bg: var(--hena-teal-600);
+  --action-bg-hover: var(--hena-teal-800);
+  --action-text: var(--hena-paper-raised);
+  --action-quiet-text: var(--hena-teal-600);
+  --action-quiet-line: var(--hena-teal-600);
+  --focus-ring: var(--hena-clay-500);
+
+  /* ---- semantic: status -------------------------------------------------
+     Derived on palette. The brand manual defines no status colours, so these
+     are the nearest on-brand tones and should be confirmed with the client. */
+  --status-positive: var(--hena-teal-600);
+  --status-caution: var(--hena-gold-500);
+  --status-critical: var(--hena-clay-700);
+  --status-neutral: var(--hena-ink-300);
+
+  /* ---- typography ------------------------------------------------------- */
+  --font-ui: var(--font-lato), "Lato", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-garamond), "EB Garamond", Georgia, serif;
+
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.875rem; /* 14 */
+  /* 15px: the masthead's size on the live site (15.04px there). Its own
+     token because it sits between sm and base and belongs to one place. */
+  --text-nav: 0.94rem;
+  --text-base: 1.0625rem; /* 17 ... legacy body size, kept */
+  --text-md: 1.25rem; /* 20 */
+  --text-lg: 1.5rem; /* 24 */
+  --text-xl: 2rem; /* 32 */
+  --text-2xl: 2.75rem; /* 44 */
+  --text-display: clamp(2.5rem, 6vw, 5.5rem);
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-body: 1.55;
+
+  --tracking-wordmark: 0.12em;
+  --tracking-eyebrow: 0.18em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* ---- space: 4px base -------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  /* The approved shell: max-width 1500px with a fluid gutter that opens up
+     on wide screens and closes to 20px on a phone.
+       .shell { max-width: 1500px; margin: auto;
+                padding-inline: clamp(20px, 5.25vw, 90px); }
+     One width for the whole page, header and footer included, so the
+     masthead rule lines up with the content beneath it. */
+  --gutter: clamp(1.25rem, 5.25vw, 5.625rem);
+
+  /* ---- shape ------------------------------------------------------------ */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-raised: 0 1px 2px rgb(22 36 50 / 8%), 0 8px 24px rgb(22 36 50 / 6%);
+
+  /* ---- layout ----------------------------------------------------------- */
+  --measure: 66ch;
+  --width-page: 93.75rem; /* 1500px: the approved shell, border to border */
+  --width-content: 82.5rem; /* 1320px: the same shell minus its gutters */
+  /* Task pages (cart, settings) that read badly stretched across 1320px.
+     Left-aligned, not centred, so they line up with the masthead. */
+  --width-task: 54rem;
+  /* Kept as an alias: the approved design has one page width, not two. */
+  --width-wide: var(--width-page);
+
+  /* The masthead's height: the Sign in button (2.94rem - 15px Lato on a
+     1.55 line, plus 0.75rem of padding each side) plus the bar's own 1.5rem
+     each side. The button is the tallest thing in there, so it sets the
+     height; the logo no longer does.
+
+     5.9375rem (95px), measured: the bar's own 24px above and below, as the
+     live site has it, plus a 46px button and the 1px rule underneath.
+     www.hena.company runs 102px, but not because of the button - ours is
+     now its exact size, 46px on 10/20 padding. The remainder is something
+     else in their bar, and nothing here reads it.
+
+     Named because the masthead is sticky, so anything that has to come to
+     rest below it - a sticky panel, an anchored heading - needs this same
+     number. Change the button's padding or the bar's and change this too. */
+  --masthead-h: 5.9375rem;
+  /* Phones carry the masthead on two rows: the mark above, the links below.
+     6.9375rem (111px) is that height, measured from 320px up. It grew from
+     6.6875rem when the button took the live site's 46px floor - on a phone
+     the button had been 41px, shorter than the nav row needed. The step
+     before that was the links' own 9px of padding. Further back it was
+     7rem, while the cart was the words "Cart (3)" and pushed the links onto
+     a third line on the narrowest phones; as an icon it no longer does.
+
+     Only scroll-padding-top reads this below 860px - every sticky panel has
+     gone static by then - so this number governs where an anchored heading
+     comes to rest, nothing else. */
+
+  /* ---- motion ----------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0, 0.1, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --masthead-h: 6.9375rem;
+  }
+}

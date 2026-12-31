@@ -1,0 +1,10 @@
+{
+  "name": "hena-web",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:bazaar": "npm run dev -w bazaar",
+    "build:bazaar": "npm run build -w bazaar",
+    "lint": "npm run lint -w bazaar"
+  }
+}

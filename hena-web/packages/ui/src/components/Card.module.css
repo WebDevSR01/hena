@@ -1,0 +1,18 @@
+.card {
+  background: var(--surface-raised);
+  border-top: 3px solid var(--line-hairline);
+  padding: var(--space-5);
+}
+.card > :last-child { margin-bottom: 0; }
+
+.quiet {
+  background: transparent;
+  border-top: 1px solid var(--line-soft);
+}
+
+.inverse {
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  border-top-color: var(--hena-sand-500);
+}
+.inverse a { color: var(--hena-sand-300); }

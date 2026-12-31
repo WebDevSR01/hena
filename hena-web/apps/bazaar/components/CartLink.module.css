@@ -1,0 +1,59 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  /* The masthead underlines its links on hover. Under a drawing that reads
+     as a mistake, so this one answers in colour instead; the rule that turns
+     the underline off lives beside the nav, where the specificity works. */
+  color: var(--text-primary);
+}
+
+.art {
+  position: relative;
+  display: block;
+}
+
+.icon {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+  /* Square ends and joins: the basket is drawn in the same language as the
+     rest of the page, which has no rounded corner anywhere. */
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/*
+ * The count, as a filled ink square in the corner of the basket.
+ *
+ * Nudged outside the drawing so it never sits on top of the weave, and given
+ * a ring in the page's own colour so it stays legible wherever it lands.
+ */
+.count {
+  position: absolute;
+  top: -0.3rem;
+  inset-inline-end: -0.45rem;
+  min-width: 1.05rem;
+  padding: 0 0.2rem;
+  box-sizing: border-box;
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  box-shadow: 0 0 0 2px var(--surface-page);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.05rem;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.link:hover .count {
+  background: var(--hena-ink-700);
+}
+.link:hover .icon {
+  color: var(--hena-ink-700);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}

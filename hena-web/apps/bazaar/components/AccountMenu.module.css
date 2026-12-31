@@ -1,0 +1,98 @@
+.wrap { position: relative; }
+
+/*
+ * The same filled rectangle as the signed-out Sign in button.
+ *
+ * It is the same slot in the masthead - the way to your account - so it
+ * should not change shape depending on whether you are signed in. The live
+ * site treats "My HENA" the same way.
+ */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  /*
+   * The live site's own numbers: `.my { padding: 10px 20px }` sitting on
+   * `.btn { min-height: 46px }`. Both, because padding alone leaves the
+     button 45px and theirs is 46 - the min-height is what the last pixel
+   * comes from.
+   *
+   * Literals rather than space tokens on purpose. 10 and 20 are not on this
+   * design's 4px scale (--space-3 is 12, --space-5 is 24), and rounding
+   * them to it would miss the thing being matched. They are quoted from
+   * another stylesheet, so they are written as quoted.
+   */
+  padding: 10px 20px;
+  min-height: 46px;
+  /* The same gold hairline as the signed-out Sign in button: it is the same
+     slot in the masthead and must not change shape depending on whether you
+     are signed in. */
+  border: 1px solid var(--hena-gold-500);
+  border-radius: 0;
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  font-family: var(--font-ui);
+  font-size: var(--text-nav);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.035em;
+  line-height: inherit;
+  /* As the Sign in button: a display name can be long, and a wrapped one
+     would double the masthead's height. */
+  white-space: nowrap;
+  cursor: pointer;
+}
+.trigger:hover { background: var(--hena-ink-700); }
+.trigger:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.chevron {
+  width: 0.4rem;
+  height: 0.4rem;
+  /* currentColor, so it follows the button's own text rather than a token
+     chosen for a light ground. */
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+.trigger[aria-expanded="true"] .chevron { transform: translateY(10%) rotate(-135deg); }
+
+.panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + var(--space-3));
+  z-index: 20;
+  min-width: 12rem;
+  display: grid;
+  background: var(--surface-raised);
+  border: 1px solid var(--line-hairline);
+  /* The only raised surface in the design, so it gets the one shadow: enough
+     to lift it off the page it covers, not enough to look like a dialog. */
+  box-shadow: 0 2px 10px rgb(22 36 50 / 0.1);
+}
+.panel[hidden] { display: none; }
+
+.item, .signOut {
+  display: block;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.item:hover, .signOut:hover { background: var(--surface-tint); }
+.item:focus-visible, .signOut:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+/* Parted from the links above it: leaving is a different kind of action from
+   going somewhere. */
+.signOut { border-top: 1px solid var(--line-soft); color: var(--text-muted); }
+
+/* Matches the Sign in button's phone padding, so the two rows line up
+   whichever state the masthead is in. */
+@media (max-width: 640px) {
+  .trigger { padding: var(--space-2) var(--space-4); }
+}

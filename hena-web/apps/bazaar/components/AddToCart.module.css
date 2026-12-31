@@ -1,0 +1,9 @@
+.row { display: flex; gap: var(--space-3); align-items: flex-end; flex-wrap: wrap; }
+.added { font-size: var(--text-sm); margin-top: var(--space-3); }
+.added a { font-weight: var(--weight-bold); }
+
+.note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

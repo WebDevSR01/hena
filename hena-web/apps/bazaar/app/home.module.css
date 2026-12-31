@@ -1,0 +1,192 @@
+/* The Market Court gateway, following the founder-accepted layout in
+   public/gateway/ of the legacy repository: kicker, display pair, lede,
+   downward entry link, and the colonnade set beside the copy. */
+.court {
+  display: grid;
+  /*
+   * Sized to the live site's hero, which is the one piece of HENA already
+   * built and approved:
+   *   .hero { max-width: 1450px; margin: 0 auto;
+   *           grid-template-columns: 44% 56%; min-height: 510px }
+   *
+   * Wider than the page content beneath it, so it has to leave the content
+   * column: `grid-column: full` spans all three tracks of the page grid,
+   * and the width then brings it back in to 1450 - or to the gutters,
+   * whichever is smaller, so it never touches the edge of a narrow window.
+   *
+   * 44/56 rather than equal halves: the picture gets the larger share, and
+   * the copy beside it reads at a comfortable measure instead of running to
+   * the full half.
+   */
+  /*
+   * The escape from the content column is NOT done here.
+   *
+   * `grid-column: full` on this class ties with @hena/ui's
+   * `.page > * { grid-column: content }` - same specificity, different
+   * stylesheets - so the winner depended on which chunk the bundler put
+   * last, and that is not stable across client-side navigation. The hero
+   * came out content-width until the page was refreshed. The element is a
+   * <Bleed> instead, whose `.page > .bleed` outranks it outright.
+   */
+  width: min(1450px, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+  grid-template-columns: 44% 56%;
+  min-height: 510px;
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  /* On an ink ground the muted tone has to be the light one, or anything
+     that reads --text-muted (an Eyebrow, a caption) comes out near-black on
+     near-black. Re-pointed here rather than fixed per component, because a
+     custom property cascades: everything muted inside this block follows,
+     including whatever gets added later. */
+  --text-muted: var(--hena-sand-300);
+  margin-bottom: var(--space-8);
+}
+.courtCopy {
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+  align-self: center;
+}
+.courtCopy h1 {
+  font-size: var(--text-display);
+  margin: var(--space-3) 0;
+  color: var(--text-inverse);
+}
+.courtCopy h1 em { font-style: italic; color: var(--hena-sand-300); }
+.courtCopy .kicker { color: var(--hena-sand-300); }
+.lede { font-size: var(--text-md); color: var(--hena-sand-300); max-width: 39ch; }
+.enter {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--text-inverse);
+  border-bottom: 2px solid var(--hena-gold-500);
+  padding-bottom: var(--space-1);
+  text-decoration: none;
+}
+.enter:hover { border-bottom-color: var(--text-inverse); }
+.courtArt { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+
+.passages { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-8); }
+.passage { text-decoration: none; color: inherit; display: flex; gap: var(--space-4); align-items: flex-start; }
+.passage h2 { margin: var(--space-1) 0 var(--space-2); font-size: var(--text-lg); }
+.passage p { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
+.passage:hover h2 { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* The two marks that stand for each passage in the approved gateway. */
+.vessel, .tile { flex: 0 0 2.75rem; height: 2.75rem; margin-top: var(--space-1); }
+.vessel { background: var(--hena-teal-600); clip-path: polygon(30% 0, 70% 0, 62% 24%, 100% 62%, 80% 100%, 20% 100%, 0 62%, 38% 24%); }
+.tile { background: var(--hena-clay-500); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+.sectionHead {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+  border-bottom: 1px solid var(--line-hairline);
+  padding-bottom: var(--space-3); margin-bottom: var(--space-5);
+}
+.sectionNote { font-size: var(--text-sm); color: var(--text-muted); }
+/* The approved link-row treatment: inline, wrapping, separated by a gold
+   middot (.interests in the legacy stylesheet). A two-column list spread
+   over the full content width left a gap you could park a bus in. */
+.catList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.catList li + li::before {
+  content: "·";
+  color: var(--hena-gold-500);
+  margin-inline: var(--space-3);
+}
+.catList a { text-decoration: none; padding-block: var(--space-2); }
+.catList a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/*
+ * The hero stacks at 960, where the listings sidebar and the product
+ * columns fold too.
+ *
+ * It used to hold two columns down to 760, which left the picture in a tall
+ * narrow slot - 336 wide by 420 at a tablet width. The artwork is 3:2 and
+ * its subject runs nearly the full width of it, so `cover` cropped both
+ * hands out and left the goods floating on a table. Stacked, the picture
+ * gets the whole width and keeps the exchange it is a picture of.
+ *
+ * The band grows with the screen rather than sitting at one height: 170px
+ * is right on a phone and mean on a tablet.
+ */
+@media (max-width: 960px) {
+  .court { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .courtArt {
+    height: clamp(170px, 30vw, 280px);
+    min-height: 0;
+    /* Just above centre: it keeps the hands and the goods, and drops the
+       empty top of the awning. */
+    object-position: 50% 48%;
+  }
+}
+
+@media (max-width: 760px) {
+  .passages { grid-template-columns: 1fr; }
+}
+
+/*
+ * The dark band.
+ *
+ * Follows the approved `.night` treatment in the legacy stylesheet: ink
+ * ground, 1.1fr copy beside 1fr content, sand-toned body text, and a gold
+ * strip down the leading edge. Contained to the page width, like the hero
+ * and the masthead above it.
+ */
+.night {
+  position: relative;
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  /* On an ink ground the muted tone has to be the light one, or anything
+     that reads --text-muted (an Eyebrow, a caption) comes out near-black on
+     near-black. Re-pointed here rather than fixed per component, because a
+     custom property cascades: everything muted inside this block follows,
+     including whatever gets added later. */
+  --text-muted: var(--hena-sand-300);
+
+  padding: clamp(var(--space-6), 4vw, var(--space-8));
+  margin-block: var(--space-8);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(var(--space-5), 4%, var(--space-8));
+  align-items: center;
+}
+.night::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--hena-gold-500);
+}
+.night h2 { margin: 0 0 var(--space-3); color: var(--text-inverse); }
+.night p { color: var(--hena-sand-300); max-width: 53ch; }
+.nightLink {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--text-inverse);
+  border-bottom: 2px solid var(--hena-gold-500);
+  padding-bottom: var(--space-1);
+  text-decoration: none;
+}
+.nightLink:hover { border-bottom-color: var(--text-inverse); }
+
+.workshops { display: grid; gap: var(--space-3); }
+.workshop {
+  display: block;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--hena-sand-700);
+  color: inherit;
+  text-decoration: none;
+}
+.workshop:hover { background: var(--hena-ink-700); }
+.workshop:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+.workshopName { margin: var(--space-1) 0 var(--space-2); font-size: var(--text-md); }
+.workshopMeta { margin: 0; font-size: var(--text-sm); color: var(--hena-sand-300); }
+
+@media (max-width: 760px) {
+  .night { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,261 @@
+.header {
+  /* Stays at the top of the window as the page scrolls. Opaque, because
+     content passes underneath it. */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line-hairline);
+  background: var(--surface-page);
+}
+/*
+ * The masthead runs the full width of the window, as it does on
+ * www.hena.company: `.mast { padding: 24px 5vw }` there, with no maximum
+ * width at all. The mark sits near the left edge and the links near the
+ * right, instead of both being pulled into a centred 1500px column that
+ * left a third of a wide screen empty on either side.
+ *
+ * It no longer lines up with the page content below it, which is narrower
+ * and centred. That is how the live site is built too - its masthead starts
+ * at 96px, its hero at 228 and its sections at 424 - so the misalignment is
+ * the design rather than an oversight.
+ *
+ * 24px above and below, as there: it is what makes the bar 102px rather
+ * than 80. Change it and change --masthead-h with it.
+ */
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--gutter);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: inherit;
+}
+.mark {
+  display: block;
+  width: auto;
+  height: 1.75rem;
+}
+.wordmark small {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--text-muted);
+}
+
+/* Lato at 15px with a 32px gap, as the live site sets its own masthead. */
+.nav {
+  display: flex;
+  align-items: center;
+  /* The live site's own gap: `clamp(12px, 2.1vw, 34px)`. It shrinks on a
+     narrow window instead of holding 32px, which is part of how that
+     masthead stays on one line further down than ours did. */
+  gap: clamp(0.75rem, 2.1vw, 2.125rem);
+}
+/*
+ * Bare until you reach for them, as on the live site: the line appears on
+ * hover rather than sitting there by default.
+ *
+ * Also on focus, because a keyboard never hovers - without that, tabbing
+ * through the masthead would show nothing but the focus ring where a mouse
+ * gets a clear mark.
+ */
+.nav a {
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-nav);
+  text-decoration: none;
+  /* One line, always: a wrapped link would take the bar's height with it. */
+  white-space: nowrap;
+  /* 9px above and below, as the live site has it. It is not decoration -
+     it is what makes a link a comfortable thing to hit rather than a line
+     of text you have to aim at. */
+  padding-block: 0.5625rem;
+  /*
+   * Transparent, and here on every link rather than only the current one.
+   *
+   * The current page gets a gold rule along this edge. If the border only
+   * appeared then, every link would jump a pixel as you moved between
+   * sections; declared transparent throughout, the space is always
+   * reserved and nothing moves.
+   */
+  border-bottom: 1px solid transparent;
+}
+/*
+ * Bare until you reach for them, as on the live site, which underlines on
+ * hover and leaves the border for the current page.
+ *
+ * Plain `underline`, at the browser's own offset - measured on the live
+ * masthead, which takes the default. The 0.35em offset this replaces sat
+ * noticeably further from the word than theirs.
+ *
+ * Also on focus, because a keyboard never hovers - without that, tabbing
+ * through the masthead would show nothing but the focus ring where a mouse
+ * gets a clear mark.
+ */
+.nav a:hover,
+.nav a:focus-visible {
+  text-decoration: underline;
+}
+
+/*
+ * The section you are in: a gold rule and the word in bold.
+ *
+ * Both, deliberately. The gold measures 2.97:1 against the page ground,
+ * just under the 3:1 WCAG wants of something carrying meaning, so it
+ * cannot be the only mark - and anyone who does not separate gold from
+ * sand would have nothing. The weight is what makes it legible; the gold
+ * is what makes it quick.
+ */
+.nav a[aria-current="page"] {
+  border-bottom-color: var(--hena-gold-500);
+  font-weight: var(--weight-bold);
+}
+
+/*
+ * The cart is a drawing, not a word, and an underline beneath a drawing
+ * reads as a mistake. Written with both classes so it beats the rule above
+ * on specificity rather than with !important.
+ */
+.nav a.cartLink,
+.nav a.cartLink:hover,
+.nav a.cartLink:focus-visible {
+  text-decoration: none;
+}
+/* And no rule beneath it either, for the same reason: a line under a
+   basket reads as a mistake, current page or not. The count in the corner
+   already says the cart has something in it. */
+.nav a.cartLink[aria-current="page"] {
+  border-bottom-color: transparent;
+  font-weight: inherit;
+}
+
+/*
+ * The way in to an account: a filled ink rectangle, as "My HENA" is on the
+ * live site. It is the one thing in the masthead you are meant to press, so
+ * it is the one thing that looks pressable; the rest stay links.
+ *
+ * Square, because nothing in this design is rounded.
+ */
+.signIn,
+.nav a.signIn {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  /*
+   * The live site's own numbers: `.my { padding: 10px 20px }` sitting on
+   * `.btn { min-height: 46px }`. Both, because padding alone leaves the
+   * button 45px and theirs is 46 - the min-height is what the last pixel
+   * comes from.
+   *
+   * Literals rather than space tokens on purpose. 10 and 20 are not on this
+   * design's 4px scale (--space-3 is 12, --space-5 is 24), and rounding
+   * them to it would miss the thing being matched. They are quoted from
+   * another stylesheet, so they are written as quoted.
+   */
+  padding: 10px 20px;
+  min-height: 46px;
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.035em;
+  /* One line, always. A wrapped label would make the button twice as tall
+     and take the whole masthead with it. */
+  white-space: nowrap;
+  text-decoration: none;
+  /*
+   * The gold hairline the live site gives the same button:
+   * `.my { border: 1px solid var(--gold) }`.
+   *
+   * Decoration, not the button's edge. The ink fill against the paper
+   * already carries that boundary at better than 15:1, so nothing depends
+   * on the gold itself being distinguishable - which matters, because gold
+   * on ink is only 2.4:1 and could not have carried an edge on its own.
+   */
+  border: 1px solid var(--hena-gold-500);
+  border-radius: 0;
+  cursor: pointer;
+}
+.signIn:hover,
+.nav a.signIn:hover {
+  background: var(--hena-ink-700);
+  text-decoration: none;
+}
+.signIn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.footer {
+  border-top: 1px solid var(--line-hairline);
+  margin-top: var(--space-9);
+  background: var(--surface-tint);
+}
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  max-width: var(--width-page);
+  margin-inline: auto;
+  padding: var(--space-6) var(--gutter);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.footerLinks { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+/*
+ * Bare until you reach for them, as in the masthead and as on the live
+ * site, whose footer links carry no underline either.
+ *
+ * Safe to leave bare here but not in running text: these sit in a labelled
+ * nav, in a row of their own, so nothing has to tell them apart from the
+ * prose around them - there is none. A link inside a paragraph keeps its
+ * underline; see the note on that in base.css.
+ */
+.footerLinks a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.footerLinks a:hover,
+.footerLinks a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: currentColor;
+}
+.footerNote { margin: 0; }
+
+/*
+ * Phones: two rows, the mark above and the links below.
+ *
+ * On one row the mark, a 24px-padded button, "Browse collections" and the
+ * cart come to more than 360px however they are spaced, so the masthead ran
+ * off the side of the screen. Wrapping is the honest fix - nothing has to be
+ * hidden or shrunk past reading size.
+ */
+@media (max-width: 640px) {
+  .headerInner {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+  .nav {
+    width: 100%;
+    gap: var(--space-4);
+    /* Spread across the row rather than bunched at one end, now that the row
+       is theirs alone. */
+    justify-content: space-between;
+  }
+  .signIn,
+  .nav a.signIn {
+    padding: var(--space-2) var(--space-4);
+  }
+}

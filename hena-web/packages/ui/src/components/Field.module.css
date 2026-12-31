@@ -1,0 +1,75 @@
+/*
+ * No outer margin. A Field spaces its own label, control and hint; the space
+ * BETWEEN fields belongs to whatever lays them out. Carrying a bottom margin
+ * as well meant every field in a grid got the margin and the container's gap
+ * both - 36px where 12px was intended - which is what made the sign-up page
+ * too tall for a laptop screen.
+ */
+.field { display: block; }
+
+.label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
+}
+
+.optional {
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+  letter-spacing: 0;
+}
+
+.control {
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-none);
+  color: var(--text-primary);
+}
+.control:hover { border-color: var(--line-hairline); }
+
+/*
+ * Placeholders in our own muted tone, not the browser's.
+ *
+ * Chrome's default is rgb(117,117,117), which lands at 4.44:1 on this card -
+ * just under the 4.5:1 WCAG asks of body text. The muted token measures
+ * 6.29:1 and still reads clearly lighter than a typed value, which is the
+ * distinction that matters: a placeholder must never be mistaken for
+ * something already filled in.
+ */
+.control::placeholder {
+  color: var(--text-muted);
+  opacity: 1; /* Firefox dims placeholders by default; undo it. */
+}
+
+.hint {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--status-critical);
+}
+
+.invalid { border-color: var(--status-critical); border-width: 2px; }
+
+/*
+ * A control with something inside its box at the trailing edge.
+ *
+ * The button is laid over the input rather than placed beside it, so the
+ * field keeps one outline and one hit area; the input is padded so typed
+ * text never runs under it. Long passwords scroll inside the input as usual.
+ */
+.withTrailing { position: relative; }
+/* Room for the button: the eye is 1.25rem with 0.75rem each side, so 3rem
+   clears it with a little air. It was 4.25rem when the button was the word
+   "Show". */
+.hasTrailing { padding-inline-end: 3rem; }

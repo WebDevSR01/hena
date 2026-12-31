@@ -1,0 +1,87 @@
+.stack > * { margin-block: 0; }
+.stack > * + * { margin-block-start: var(--stack-gap, var(--space-4)); }
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-3));
+}
+.clusterBetween { justify-content: space-between; }
+
+/*
+ * A three-track page: gutter, content, gutter.
+ *
+ * Children sit in the middle track by default. A `.bleed` child spans all
+ * three and so reaches both edges of the viewport. This is done with grid
+ * rather than the usual `width: 100vw; margin-inline: calc(50% - 50vw)`
+ * because 100vw counts the scrollbar, which hands you a horizontal scroll on
+ * every page that has one.
+ */
+.page {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [content-start] min(var(--width-content), 100% - var(--gutter) * 2) [content-end]
+    minmax(var(--gutter), 1fr) [full-end];
+  padding-block: var(--space-6) var(--space-9);
+}
+.page > * {
+  grid-column: content;
+  min-width: 0;
+}
+
+/*
+ * A page that fills the height left between the masthead and the footer and
+ * centres its content in it. For a single-task screen - sign in, reset a
+ * password - so one short form does not sit high under the header with the
+ * footer pushed off the bottom of the window. It still grows and scrolls
+ * when the content is taller than the window.
+ *
+ * Declared after `.page` deliberately: same specificity, so source order is
+ * what lets it replace that rule's padding.
+ */
+.pageFill {
+  flex: 1;
+  align-content: center;
+  padding-block: var(--space-3);
+}
+
+/* A filling page already reaches the footer, so the gap that separates the
+   footer from ordinary page content would push it past the bottom of the
+   window - which is what made these pages scroll even when the form fitted. */
+.pageFill + :global(footer) {
+  margin-top: 0;
+}
+.page > .bleed {
+  grid-column: full;
+}
+
+/*
+ * Inside a bleed, pull the content back to the page's own edge so it lines
+ * up with the masthead above it. 100% here is the band's width, which unlike
+ * 100vw excludes the scrollbar.
+ */
+.bleedInset {
+  padding-inline: max(var(--gutter), calc((100% - var(--width-content)) / 2));
+}
+.bleedInsetStart {
+  padding-inline-start: max(var(--gutter), calc((100% - var(--width-content)) / 2));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+  gap: var(--space-5);
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}

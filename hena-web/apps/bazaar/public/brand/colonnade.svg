@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+<defs>
+<pattern id="stars" width="52" height="48" patternUnits="userSpaceOnUse"><path d="m26 12 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#89bdb4"/></pattern>
+<pattern id="border" width="48" height="24" patternUnits="userSpaceOnUse"><path fill="#162432" d="M0 0h48v24H0z"/><path d="m0 21 24-18 24 18M12 21l12-9 12 9" fill="none" stroke="#d7a24e" stroke-width="3"/></pattern>
+<g id="lotus"><path d="M-23 0h46l-4 170h-38z" fill="#dcb582"/><path d="M-13 4v166M0 4v166M13 4v166" stroke="#b57848" stroke-width="3"/>
+<path d="M-52-68q32 2 52 47 20-45 52-47-6 44-37 57h-30Q-46-24-52-68" fill="#55aaa1"/>
+<path d="M0-86q33 32 0 65-33-33 0-65" fill="#e9bd72"/><path d="m-32-55 32 38 32-38" fill="none" stroke="#193f54" stroke-width="4"/>
+<path d="M-27-14h54V1h-54z" fill="#c46d46"/><path d="M-27-6h54" stroke="#f5d29b" stroke-width="3"/></g>
+</defs>
+<path fill="#1d4c78" d="M0 0h720v480H0z"/><path fill="url(#stars)" d="M0 0h720v236H0z"/>
+<circle cx="404" cy="140" r="67" fill="#e2a34f"/><circle cx="404" cy="140" r="77" fill="none" stroke="#e2a34f" stroke-width="2"/>
+<path d="m0 290 143-79 112 48 124-70 195 87 146-72v200H0" fill="#b66040"/><path d="m0 301 148-43 182 49 170-60 220 48v100H0" fill="#cf9770"/>
+<path d="M0 338q180-55 360 0t360 0v142H0" fill="#2e7779"/>
+<path d="M0 361q180-55 360 0t360 0m-720 17q180-55 360 0t360 0" fill="none" stroke="#80bfb1" stroke-width="3"/>
+<use href="#lotus" transform="translate(70 248)"/><use href="#lotus" transform="translate(217 248)"/><use href="#lotus" transform="translate(557 248)"/><use href="#lotus" transform="translate(704 248)"/>
+<path d="M0 420h720v60H0z" fill="#162432"/><path d="M0 426h720v24H0z" fill="url(#border)"/><path d="M0 460h720" stroke="#58aaa1" stroke-width="6"/></svg>

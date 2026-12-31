@@ -1,0 +1,147 @@
+/*
+ * The account screens.
+ *
+ * Shared by both web apps (SP1), so nothing here refers to Bazaar.
+ *
+ * The shape is the approved gateway hero: a dark half carrying the brand
+ * line with a gold strip down its leading edge, and the working half beside
+ * it. These pages used to be a centred card on an empty ground, which is a
+ * shape the rest of this design never uses - hence the feeling that they had
+ * been lifted from somewhere else.
+ */
+/*
+ * The account screens.
+ *
+ * Shared by both web apps (SP1), so nothing here refers to Bazaar.
+ *
+ * One narrow column, and nothing in it but the form. There was a dark half
+ * beside it carrying a drawing; that is gone at the client's word.
+ *
+ * What keeps it from reading as the stock sign-in card it replaced - which
+ * was the original complaint about these pages - is that it is built from
+ * this design's own parts rather than a framework's: the eyebrow in
+ * letterspaced caps, a serif heading, left-aligned like every other heading
+ * on the site, square corners, a hairline border, and the 2px gold edge
+ * that the hero and the dark band both carry. No shadow, no rounding, no
+ * centred text.
+ */
+.frame {
+  width: 100%;
+  /* Wide enough for two provider buttons side by side, narrow enough that a
+     label and its field stay in one glance. */
+  max-width: 27rem;
+  margin-inline: auto;
+}
+
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line-hairline);
+  /* The one ornament this design repeats. It ran down the leading edge of
+     the dark panel; with that gone it sits along the top of the card, which
+     is where this design puts a card's rule anyway. */
+  border-top: 2px solid var(--hena-gold-500);
+  /* The same inset the rest of the site gives a card. */
+  padding: clamp(var(--space-4), 3vw, var(--space-5));
+}
+
+/* Left aligned, like every other heading on the site. Centring was the other
+   half of why these pages looked borrowed. */
+.head { margin-bottom: var(--space-4); }
+.head h1 { margin: var(--space-1) 0 0; font-size: var(--text-xl); line-height: var(--leading-tight); }
+.lede { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+
+/* The only spacing between fields now that Field carries no margin of its
+   own, so it is set for reading rather than halved to offset a double. */
+.form { display: grid; gap: var(--space-4); }
+.actions { margin-top: var(--space-4); }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  /* Set for reading. These were trimmed once to claw back 35px when the
+     form shared a row with a dark panel; that panel is gone. */
+  margin: var(--space-3) 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+
+.federated { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.provider {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-3);
+  min-height: 2.75rem; padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line-control); background: transparent;
+  color: var(--text-primary); font: inherit; font-size: var(--text-sm);
+  font-weight: var(--weight-bold); cursor: pointer;
+}
+.provider:hover:not(:disabled) { background: var(--surface-tint); }
+.provider:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.provider:disabled { opacity: 0.55; cursor: default; }
+.providerMark { width: 1.1rem; height: 1.1rem; flex: none; }
+
+/* Sits inside the working half, under the form it belongs to, separated by
+   the same hairline the rest of the site uses to close a block. */
+.foot {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+/* A foot may hold several paragraphs; they space themselves rather than
+   inheriting the body margin. */
+.foot > p { margin: 0 0 var(--space-2); }
+.foot > p:last-child { margin-bottom: 0; }
+.minor { font-size: var(--text-sm); color: var(--text-muted); }
+
+.notice {
+  border-left: 3px solid var(--hena-gold-500);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-tint);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+.sent { padding: var(--space-2) 0; }
+.sentMark { width: 2.25rem; height: 2.25rem; margin: 0 0 var(--space-4); display: block; }
+
+/* One column on a phone, dark half first, exactly as the hero collapses. */
+@media (max-width: 760px) {
+  /* Edge to edge on a phone: a hairline box inset from both sides wastes
+     width the fields want, and the page ground already frames it. */
+  .card {
+    border-inline: 0;
+    padding-inline: var(--space-4);
+  }
+}
+@media (max-width: 24rem) {
+  .federated { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Signed-in account pages: wider than the forms, since they list things. */
+/* Left aligned, not centred: a settings page floating in the middle of the
+   page reads as disconnected from the masthead above it. */
+.wide { max-width: var(--width-task); padding-block: var(--space-6) var(--space-9); }
+.section { margin-bottom: var(--space-7); }
+.sectionHead { border-bottom: 1px solid var(--line-soft); padding-bottom: var(--space-3); margin-bottom: var(--space-4); }
+.sectionHead h2 { margin: 0; font-size: var(--text-md); }
+.sectionHead p { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+
+.rows { margin: 0; }
+.rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); border-top: 1px solid var(--line-soft); padding: var(--space-3) 0; }
+.rows > div:last-child { border-bottom: 1px solid var(--line-soft); }
+.rows dt { color: var(--text-muted); font-size: var(--text-sm); }
+.rows dd { margin: 0; text-align: end; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); border-top: 1px solid var(--line-soft); padding: var(--space-4) 0; flex-wrap: wrap; }
+.item:last-child { border-bottom: 1px solid var(--line-soft); }
+.itemName { margin: 0; font-weight: var(--weight-bold); }
+.itemMeta { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+
+.danger { border: 1px solid var(--status-critical); padding: var(--space-5); margin-top: var(--space-7); }
+.danger h2 { margin: 0 0 var(--space-2); font-size: var(--text-md); color: var(--status-critical); }
+.dangerList { font-size: var(--text-sm); color: var(--text-muted); padding-left: var(--space-5); margin: var(--space-3) 0; }
+.blocked { background: var(--surface-tint); border-left: 3px solid var(--status-caution); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); margin: var(--space-4) 0; }

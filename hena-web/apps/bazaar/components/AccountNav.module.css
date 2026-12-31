@@ -1,0 +1,5 @@
+.nav { border-bottom: 1px solid var(--line-hairline); margin-bottom: var(--space-6); }
+.list { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.list a { display: block; padding: var(--space-3) 0; text-decoration: none; color: var(--text-muted); font-size: var(--text-sm); letter-spacing: 0.04em; text-transform: uppercase; }
+.list a:hover { color: var(--text-primary); }
+.on { color: var(--text-primary) !important; box-shadow: inset 0 -2px var(--hena-gold-500); font-weight: var(--weight-bold); }

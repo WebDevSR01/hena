@@ -1,0 +1,119 @@
+/* Follows the approved product layout in the legacy design
+   (discovery/inlay/pages/bazaar_item.html + bazaar-product-theme.css):
+   art 5fr beside copy 7fr, rules above and below the whole article, and the
+   spine context -> title -> price -> facts -> description -> action. */
+
+.crumbs { font-size: var(--text-sm); margin-bottom: var(--space-4); color: var(--text-muted); }
+.crumbs a { color: var(--text-muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(var(--space-5), 4vw, var(--space-7));
+  border-block: 1px solid var(--line-soft);
+  padding-block: var(--space-6);
+  align-items: start;
+}
+
+/*
+ * The picture stays with you for the whole of the description, then lets go.
+ *
+ * It needs no help from `align-self: stretch` here, unlike the filter column
+ * on the listings page. A grid item's containing block is its grid AREA, not
+ * its own content box, so `align-items: start` above shortens the box
+ * without shortening the range this can travel: the area is the full height
+ * of the row either way. Measured both ways - the release point is the same
+ * scroll position to the pixel.
+ *
+ * It releases when its bottom reaches the end of the article, which is the
+ * moment the last of the description has come into view. What is below that
+ * is "Similar items", and the picture of this one is no longer the context.
+ */
+.art { position: sticky; top: calc(var(--masthead-h) + var(--space-4)); }
+.main {
+  /* Square, as the grid is. The 4:3 it replaced sat small in a column this
+     wide and left the picture looking like a thumbnail on the one page
+     where the object itself is the point. */
+  aspect-ratio: 1 / 1;
+  background: var(--surface-sunken);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+}
+.thumbs { display: flex; gap: var(--space-3); margin-top: var(--space-3); }
+
+/*
+ * A short window gets a shorter picture.
+ *
+ * A sticky element can only travel the difference between its own height and
+ * its container's, so a tall picture buys its size out of the distance it is
+ * able to stay pinned. Square, on a window under ~660px high, ran that
+ * distance out while the last of the facts was still below the fold - the
+ * picture began sliding away mid-read, which is the one thing it must not
+ * do. Landscape here keeps roughly 110px of travel in hand, enough to hold
+ * it until the description has ended on windows down to about 500px.
+ *
+ * Only where the two columns exist; below 960 the page stacks and nothing
+ * sticks anyway.
+ */
+@media (min-width: 961px) and (max-height: 700px) {
+  .main { aspect-ratio: 4 / 3; }
+}
+.thumb {
+  width: 5.5rem;
+  aspect-ratio: 1;
+  background: var(--surface-sunken);
+  padding: var(--space-2);
+  display: grid;
+  place-items: center;
+}
+
+.copy h1 { margin: 0 0 var(--space-3); }
+.price {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.45rem, 2.15vw, 1.9rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+
+/* Label left, value right and bold, a rule above every row. */
+.facts { margin: var(--space-5) 0; }
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  border-top: 1px solid var(--line-soft);
+  padding: var(--space-2) 0;
+}
+.facts > div:last-child { border-bottom: 1px solid var(--line-soft); }
+.facts dt { color: var(--text-muted); font-size: var(--text-sm); }
+.facts dd { margin: 0; font-weight: var(--weight-bold); text-align: end; }
+
+.description { margin-bottom: var(--space-5); }
+.actions { margin-bottom: var(--space-5); }
+
+.seller { margin-top: var(--space-5); }
+.sellerName { font-family: var(--font-display); font-size: var(--text-md); margin: 0 0 var(--space-1); }
+.rating { font-size: var(--text-sm); color: var(--text-muted); margin: 0; }
+.report { margin-top: var(--space-5); font-size: var(--text-sm); }
+
+.similar { margin-top: var(--space-8); }
+.similarHead { border-bottom: 1px solid var(--line-hairline); padding-bottom: var(--space-3); margin-bottom: var(--space-5); }
+
+/*
+ * Folds at 960, the same width as the listings sidebar.
+ *
+ * Between 860 and 960 the two columns held, but 5fr of a screen that narrow
+ * left the picture around 314px - a thumbnail on the one page where the
+ * object is the whole point. Stacked, it gets the capped 544 instead.
+ */
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  /* One column: the picture sits above the words and nothing sticks. A
+     square would fill a phone screen on its own, so it flattens here, and
+     it stops growing at 34rem - across a tablet the full column width made
+     a 755px picture that pushed every fact below the fold. */
+  .art { position: static; }
+  .main { aspect-ratio: 4 / 3; max-width: 34rem; }
+}
